@@ -44,8 +44,14 @@ df.plot()
 plt.show()
 
 # annotate the graph with axis labels
+plt.xlabel("Date")
+plt.ylabel("Temperature (°C)")
+plt.title("Weather Data for " + city)
 
 # note that temperature is in Farenheit (F)
+
 # convert to Celcius before plotting 
+df[['tempmin', 'temp', 'tempmax']] = (df[['tempmin', 'temp', 'tempmax']] - 32) * 5/9
 
 # using the documentation explore other data, eg. rainfall  
+

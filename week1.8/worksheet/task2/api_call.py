@@ -3,14 +3,24 @@ import httpx
 
 base_url = "https://dummyjson.com/"
 
-content = "posts/1"
+# Question 2: Snack recipes
+response = httpx.get(base_url + "recipes/meal-type/snack")
+recipes = response.json()
 
-url = base_url + content  # API request
+print("Q2:")
+for recipe in recipes["recipes"]:
+    print(recipe["name"], "-", recipe["difficulty"])
 
-response = httpx.get(url)   # API call
+# Question 4: Products mentioning apple
+response = httpx.get(base_url + "products/search?q=apple")
+products = response.json()
 
-print(response.status_code)   # HTTP response
+print("\nQ4:")
+print("Total products:", products["total"])
 
-content = response.json()   # JSON data
+# Question 7: Likes on post 5
+response = httpx.get(base_url + "posts/5")
+post = response.json()
 
-print(content)
+print("\nQ7:")
+print("Likes:", post["reactions"]["likes"])
